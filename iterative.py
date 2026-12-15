@@ -242,25 +242,54 @@ def spectral_radii(A):
     return float(rho_J), float(rho_G)
 
 
+def test_reorder(a, b, x0, tol, max_iter):
+    """Run Test (ii) on the four equations from Test (i).
+    Parameters: a is the 4 by 4 matrix, b is the right side,
+    x0 is the first guess, tol is the tolerance, and max_iter is the step limit.
+    Returns: None. The results are printed.
+    Raises: ValueError for bad solver inputs or a system with the wrong size.
+    Raises: AssertionError if either method reports convergence after reordering.
+    Example: test_reorder(a, b, np.zeros(4), 1e-8, 1000)
+    """
+    a = np.asarray(a, dtype=float)
+    b = np.asarray(b, dtype=float)
+    if a.shape != (4, 4) or b.shape != (4,): raise ValueError("This test needs four equations with four unknowns.")
+    order = [2, 0, 3, 1]
+    new_a = a[order]
+    new_b = b[order]
+    print("Test (ii) - Same equations, reordered")
+    print("Reordered equations: 3, 1, 4, 2")
+    print("Reordered A:", new_a, sep="\n")
+    print("Reordered b:", new_b)
+    for name, matrix in [("Original", a), ("Reordered", new_a)]:
+        dom = is_strictly_diagonally_dominant(matrix)
+        jac_rho, gs_rho = spectral_radii(matrix)
+        print(f"{name}: strictly diagonally dominant = {dom}")
+        print(f"  Jacobi radius = {jac_rho:.5f}, Gauss-Seidel radius = {gs_rho:.5f}")
+    for name, solve in [("Jacobi", jacobi), ("Gauss-Seidel", gauss_seidel)]:
+        result = solve(new_a, new_b, np.copy(x0), tol, max_iter)
+        print(f"{name}: converged = {result['converged']}, iterations = {result['iterations']}")
+        if result["converged"]: raise AssertionError(f"{name} should diverge for the reordered equations.")
+
 if __name__ == "__main__":
     # small sanity check, the answer is [1, 1]
     A = [[4, 1], [2, 5]]
     b = [5, 7]
-
     out = jacobi(A, b)
     print("Jacobi:", out["x"], "in", out["iterations"], "iterations, converged:", out["converged"])
     out = gauss_seidel(A, b)
     print("Gauss-Seidel:", out["x"], "in", out["iterations"], "iterations, converged:", out["converged"])
     print("diagonally dominant?", is_strictly_diagonally_dominant(A))
     print("spectral radii:", spectral_radii(A))
-
     # making sure bad inputs give a proper error
-    for bad_A, bad_b in [([[1, 2, 3], [4, 5, 6]], [1, 2]),
-                         ([[1, 2], [3, 4]], [1, 2, 3]),
-                         ([[2, 1], [1, 0]], [1, 1])]:
+    for bad_A, bad_b in [([[1, 2, 3], [4, 5, 6]], [1, 2]),([[1, 2], [3, 4]], [1, 2, 3]),([[2, 1], [1, 0]], [1, 1])]:
         try:
             jacobi(bad_A, bad_b)
         except ValueError as e:
             print("error:", e)
 
     # tests (i), (ii) and (iii) go below
+    # Test (ii)  
+    a = np.array([[8, -2, 1, 0], [-1, 7, -2, 1], [2, -1, 9, -3], [0, 1, -2, 6]], dtype=float)
+    b = np.array([12, -11, 18, 1], dtype=float)
+    test_reorder(a, b, np.zeros(4), 1e-8, 1000)
