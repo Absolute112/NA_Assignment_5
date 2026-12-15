@@ -102,4 +102,4 @@ Gauss–Seidel is not always better than Jacobi. For A1, Jacobi converged while 
 | ChatGPT | Test 1 | Refining the plot image | 20 |
 |Claude | Test 2 | Just understanding how to properly deal with the divergence case | 10 |
 |ChatGPT | Test 3 | Built b wrong few times, so had help in building it | 35 |
-
+| Claude | Report | Making the report readable and formatted correctly | 60 |
