@@ -6,7 +6,7 @@
 | --- | --- | --- | --- | --- |
 | 1 | Muhammad Rufile | 33465 | Problem 1: Jacobi, input checks | iterative.py (`jacobi`) |
 | 2 | Arham Shah | 33459 | Problem 1: Gauss–Seidel, dominance, spectral radii | iterative.py (`gauss_seidel`, helpers) |
-| 3 | Adul Ahad | 33478 | Test (i) | iterative.py (`__main__`, part i) |
+| 3 | Abdul Ahad | 33478 | Test (i) | iterative.py (`__main__`, part i) |
 | 4 |Emaan Shahbaz| 31777 | Test (ii) | iterative.py (`__main__`, part ii) |
 | 5 | Nayab mahmood | 33427 | Test (iii) | iterative.py (`__main__`, part iii) |
 
