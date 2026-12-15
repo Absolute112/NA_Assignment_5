@@ -7,7 +7,7 @@
 | 1 |  |  | Problem 1: Jacobi, input checks | iterative.py (`jacobi`) |
 | 2 |  |  | Problem 1: Gauss–Seidel, dominance, spectral radii | iterative.py (`gauss_seidel`, helpers) |
 | 3 |  |  | Test (i) | iterative.py (`__main__`, part i) |
-| 4 |  |  | Test (ii) | iterative.py (`__main__`, part ii) |
+| 4 |Emaan Shahbaz| 31777 | Test (ii) | iterative.py (`__main__`, part ii) |
 | 5 |  |  | Test (iii) | iterative.py (`__main__`, part iii) |
 
 Files: `iterative.py`, `figures/error_plot.png` and this report. Run `python iterative.py` to get every number and the plot.
@@ -50,12 +50,14 @@ Equations reordered as 3, 1, 4, 2 (rows of A and entries of b).
 
 | Ordering | Strictly diagonally dominant? | ρ(T_J) | ρ(T_G) | Jacobi | Gauss–Seidel |
 | --- | --- | --- | --- | --- | --- |
-| Original (1, 2, 3, 4) |  |  |  |  |  |
-| Reordered (3, 1, 4, 2) |  |  |  |  |  |
+| Original (1, 2, 3, 4) | yes | 0.54615 | 0.18094 | converges | converges |
+| Reordered (3, 1, 4, 2) | no | 5.80626 | 43.16415 | Diverged after 131 iterations | Diverged after 61 iterations |
 
 *What happened and why: the solution is the same, but the diagonal changes, so T and ρ(T) change.*
+Reordering kept the same solution, but it changed the diagonal entries and therefore the iteration matrices, raising both spectral radii above 1 and causing both methods to diverge.
 
 *What should a program do before it starts iterating?*
+It should check for zero diagonal entries and strict diagonal dominance, then compute the spectral radius if needed and try reordering the rows to put larger entries on the diagonal if the radius is 1 or more.
 
 ---
 
