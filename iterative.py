@@ -293,7 +293,7 @@ if __name__ == "__main__":
     a = np.array([[8, -2, 1, 0], [-1, 7, -2, 1], [2, -1, 9, -3], [0, 1, -2, 6]], dtype=float)
     b = np.array([12, -11, 18, 1], dtype=float)
     test_reorder(a, b, np.zeros(4), 1e-8, 1000)
-        print("\nTest (iii)")
+    print("\nTest (iii)")
 
     A1 = np.array([[1, 2, -2],
                    [1, 1, 1],
