@@ -293,3 +293,61 @@ if __name__ == "__main__":
     a = np.array([[8, -2, 1, 0], [-1, 7, -2, 1], [2, -1, 9, -3], [0, 1, -2, 6]], dtype=float)
     b = np.array([12, -11, 18, 1], dtype=float)
     test_reorder(a, b, np.zeros(4), 1e-8, 1000)
+        print("\nTest (iii)")
+
+    A1 = np.array([[1, 2, -2],
+                   [1, 1, 1],
+                   [2, 2, 1]])
+
+    A2 = np.array([[2, -1, 1],
+                   [2, 2, 2],
+                   [-1, -1, 2]])
+
+    x = np.array([1, 2, 3])
+
+    b1 = A1 @ x
+    b2 = A2 @ x
+
+    x0 = np.zeros(3)
+    tol = 1e-8
+    max_iter = 1000
+
+    print("\nMatrix A1")
+    print("b1:", b1)
+    print("Diagonally dominant:", is_strictly_diagonally_dominant(A1))
+
+    rho_J, rho_G = spectral_radii(A1)
+
+    print("\nJacobi Method")
+    out = jacobi(A1, b1, x0, tol, max_iter)
+    print("Spectral radius:", rho_J)
+    print("Converged:", out["converged"])
+    print("Iterations:", out["iterations"])
+    print("Final x:", out["x"])
+
+    print("\nGauss-Seidel Method")
+    out = gauss_seidel(A1, b1, x0, tol, max_iter)
+    print("Spectral radius:", rho_G)
+    print("Converged:", out["converged"])
+    print("Iterations:", out["iterations"])
+    print("Final x:", out["x"])
+
+    print("\nMatrix A2")
+    print("b2:", b2)
+    print("Diagonally dominant:", is_strictly_diagonally_dominant(A2))
+
+    rho_J, rho_G = spectral_radii(A2)
+
+    print("\nJacobi Method")
+    out = jacobi(A2, b2, x0, tol, max_iter)
+    print("Spectral radius:", rho_J)
+    print("Converged:", out["converged"])
+    print("Iterations:", out["iterations"])
+    print("Final x:", out["x"])
+
+    print("\nGauss-Seidel Method")
+    out = gauss_seidel(A2, b2, x0, tol, max_iter)
+    print("Spectral radius:", rho_G)
+    print("Converged:", out["converged"])
+    print("Iterations:", out["iterations"])
+    print("Final x:", out["x"])
