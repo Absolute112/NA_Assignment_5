@@ -1,5 +1,3 @@
-# Assignment 5 - Jacobi and Gauss-Seidel
-# tests (i), (ii) and (iii) go in the __main__ block at the bottom
 import numpy as np
 
 BIG = 1e100   # past this the iteration has clearly blown up
@@ -289,10 +287,70 @@ if __name__ == "__main__":
             print("error:", e)
 
     # tests (i), (ii) and (iii) go below
-    # Test (ii)  
+    
+    
+    # Test (i)
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from pathlib import Path
+
+    print("\nTest (i)")
     a = np.array([[8, -2, 1, 0], [-1, 7, -2, 1], [2, -1, 9, -3], [0, 1, -2, 6]], dtype=float)
     b = np.array([12, -11, 18, 1], dtype=float)
+    exact = np.array([1, -1, 2, 1])
+    print("Diagonally dominant:", is_strictly_diagonally_dominant(a))
+
+    rho_J, rho_G = spectral_radii(a)
+    jac = jacobi(a, b, np.zeros(4), 1e-8, 1000)
+    gs = gauss_seidel(a, b, np.zeros(4), 1e-8, 1000)
+
+    # error of every iterate compared to the exact answer
+    jac_err = [np.max(np.abs(x - exact)) for x in jac["history"]]
+    gs_err = [np.max(np.abs(x - exact)) for x in gs["history"]]
+
+    # slope of log10(error) vs k, leaving out the first 2 iterations
+    # since the line isn't straight yet at the start
+    jac_slope = np.polyfit(range(2, len(jac_err)), np.log10(jac_err[2:]), 1)[0]
+    gs_slope = np.polyfit(range(2, len(gs_err)), np.log10(gs_err[2:]), 1)[0]
+
+    print("\nJacobi")
+    print("Iterations:", jac["iterations"])
+    print("Final x:", jac["x"])
+    print("Spectral radius:", rho_J, "  log10:", np.log10(rho_J))
+    print("Measured slope:", jac_slope)
+
+    print("\nGauss-Seidel")
+    print("Iterations:", gs["iterations"])
+    print("Final x:", gs["x"])
+    print("Spectral radius:", rho_G, "  log10:", np.log10(rho_G))
+    print("Measured slope:", gs_slope)
+
+    print("\nGauss-Seidel needed", round(jac["iterations"] / gs["iterations"], 1), "times fewer iterations")
+
+    plt.figure(figsize=(8, 5))
+    plt.semilogy(jac_err, "o-", label="Jacobi")
+    plt.semilogy(gs_err, "o-", label="Gauss-Seidel")
+    plt.xlabel("Iteration k")
+    plt.ylabel("Error ||x(k) - x|| (inf norm, no units)")
+    plt.title("Error vs iteration")
+    plt.grid(True, alpha=0.3)
+    plt.legend()
+    folder = Path(__file__).parent / "figures"
+    folder.mkdir(exist_ok=True)
+    plt.savefig(folder / "error_plot.png", dpi=200)
+    plt.close()
+    print("Saved figures/error_plot.png\n")
+    
+    
+    
+    # Test (ii)
     test_reorder(a, b, np.zeros(4), 1e-8, 1000)
+    
+    
+    
+
+    # Test (iii)
     print("\nTest (iii)")
 
     A1 = np.array([[1, 2, -2],
