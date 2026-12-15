@@ -92,7 +92,7 @@ def jacobi(A, b, x0=None, tol=1e-8, max_iter=1000):
         0 on the diagonal (says which row)
     Example:
         out = jacobi([[4, 1], [2, 5]], [5, 7])
-        out["x"]           # about [1, 1]
+        out["x"]   # about [1, 1]
         out["converged"]   # True
     """
     A, b, x = check_system(A, b, x0, tol, max_iter)
@@ -144,7 +144,7 @@ def gauss_seidel(A, b, x0=None, tol=1e-8, max_iter=1000):
         0 on the diagonal (says which row)
     Example:
         out = gauss_seidel([[4, 1], [2, 5]], [5, 7])
-        out["x"]            # about [1, 1]
+        out["x"]   # about [1, 1]
         out["iterations"]   # fewer than jacobi here
     """
     A, b, x = check_system(A, b, x0, tol, max_iter)
